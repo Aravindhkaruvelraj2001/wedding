@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-wedding-cream text-wedding-charcoal font-sans antialiased;
+    min-height: 100vh;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FFF8F0;
+}
+::-webkit-scrollbar-thumb {
+  background: #E8D48B;
+  border-radius: 3px;
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+    color: #2D2D2D !important;
+    font-size: 12pt;
+    line-height: 1.6;
+  }
+
+  .print-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-bottom: 1.5rem;
+    border: 1px solid #E8D48B;
+    padding: 1.25rem;
+    border-radius: 0.5rem;
+  }
+
+  .print-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    break-after: avoid;
+  }
+
+  @page {
+    margin: 1.5cm 2cm;
+    size: A4;
+  }
+}
+
+/* Decorative floral divider */
+.floral-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.floral-divider::before,
+.floral-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    #C9A84C,
+    transparent
+  );
+}
